@@ -1,0 +1,106 @@
+.cy-entries,.cy-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.cy-entries{margin:0 0 16px;gap:10px}
+.home-renewed .home-ten{margin-bottom:17px}
+.cy-entry{position:relative;overflow:hidden;height:81px;text-align:left;padding:12px;border-radius:12px;background:#dfefed;color:#173e46}
+.cy-entry.form{background:#e6ecf2;color:#1b3855}
+.cy-entry>:is(img,.cy-fragment){position:absolute;right:0;top:0;height:100%;width:55%;object-fit:cover;mask-image:linear-gradient(to right,transparent,#000 83%)}
+.cy-entry.form>:is(img,.cy-fragment){width:47%;object-position:center 43%}
+.cy-entry strong,.cy-entry span{display:flex;position:relative;align-items:center;gap:3px}
+.cy-entry strong{font:600 clamp(14px,4.4cqw,17px)/1.5 STSong,SimSun,serif;letter-spacing:1px}
+.cy-entry span{font-size:11px;margin-top:7px}
+.cy-entry .icon{width:12px;height:12px}
+@media(max-height:880px){.screen:has(.cy-entries) .home-hero{height:clamp(125px,calc(100cqh - 438px),89cqw)}}
+.clay .rr-head{margin:10px 0}
+.clay .cy-all,.cy-line .icon,.cy-family .icon{color:var(--sea);font-size:12px;min-height:0;background:none;padding:0}
+.cy-all .icon,.cy-line .icon,.cy-family .icon{width:14px;height:14px}
+.clay .cy-tile{flex-direction:column;gap:0;padding:0;align-items:stretch;text-align:left;border-radius:11px;overflow:hidden;box-shadow:0 2px 6px #1e364509;justify-content:start}
+.cy-tile>:is(img,.cy-fragment){width:100%;aspect-ratio:1.5;object-fit:cover;background:#ebefef}
+.cy-tile>div{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:10px;flex-wrap:wrap}
+.cy-tile strong,.cy-tile small,.cy-line small{display:block}
+.cy-tile strong{font-size:14px}
+.cy-tile small{font-size:11px}
+.cy-tile.cy-crop>:is(img,.cy-fragment){aspect-ratio:1.1}
+.cy-tile.cy-crop>div{display:block}
+.cy-tile.cy-crop strong{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-bottom:5px}
+.cy-directory{display:flex;gap:12px;align-items:start}
+.cy-form-page{padding-left:0;padding-right:12px}
+.cy-form-page>.rr-search,.cy-form-page>.rr-head{margin-left:15px}
+.cy-directory aside{width:23%;flex:none;position:sticky;top:0;max-height:min(67dvh,565px);overflow:auto;scrollbar-width:none}
+.cy-directory aside button{color:#506779;background:none;width:100%;border-radius:0;font-size:14px;min-height:47px;padding:6px 2px;border-left:3px solid transparent}
+.cy-directory aside button.is{font-weight:bold;color:#1c5d60;background:#fff;border-color:#29716d;border-radius:0 9px 9px 0}
+.cy-forms{flex:1;min-width:0}
+.cy-forms .cy-two{gap:11px 9px}
+.cy-forms .cy-tile>div{display:block;padding:7px 9px}
+.cy-forms .cy-tile small{color:#637987;margin-top:2px}
+.cy-type>:is(img,.cy-fragment){aspect-ratio:1.02;object-fit:contain;background:#f0f2f3}
+.cy-type strong{font-size:13px}
+.cy-family button{width:100%;color:var(--sea);background:#e3efec;justify-content:space-between;min-height:34px;padding:8px 12px;margin:0 0 10px}
+.cy-parent{grid-column:1/-1;color:var(--gr);font-size:13px;font-weight:bold}
+.cy-line{width:100%;display:flex;align-items:center;text-align:left;gap:10px;margin:9px 0;border-radius:11px;padding:10px}
+.clay .cy-line{gap:11px;justify-content:space-between}
+.cy-line>div,.cy-line>strong{flex:1}
+.cy-line>:is(img,.cy-fragment):not(.icon){width:57px;height:57px;border-radius:6px;object-fit:cover}
+.cy-ages{background:#fff;border-radius:11px;margin-bottom:12px}
+.cy-ages .cy-line{margin:0}
+.cy-ages strong{font-size:16px}
+.cy-years{padding:0 10px 13px;display:flex;gap:7px;flex-wrap:wrap}
+.cy-years button{padding:6px 10px;background:#f2f6f8;border-radius:7px;font-size:12px;min-height:33px}
+.cy-note{padding:13px 15px;background:#e6f0ee;border-radius:10px;margin:11px 0}
+.cy-note strong{font:600 19px/1.5 var(--font);color:#173f44}
+.cy-note p,.cy-summary p{font-size:13px;margin:5px 0 0;line-height:1.7;color:#496371}
+.cy-bar>div{display:flex;padding:2px;border-radius:8px;background:#e6ecf0}
+.cy-bar>div button{background:none;border-radius:6px;min-height:29px;padding:4px 11px;font-size:12px}
+.cy-bar>div .is{background:#fff;color:var(--sea);font-weight:bold}
+.cy-wall .rr-chips button{min-height:30px;font-size:12px;padding:5px 9px}
+.cy-wall .rr-filter{display:flex;padding:5px 10px;min-height:33px}
+.cy-object{display:flex;flex-direction:column;background:white;border-radius:10px;overflow:hidden}
+.cy-object .collection-card{width:100%;flex:1;display:block;text-align:left;padding:0}
+.cy-object .collection-card small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.cy-object .cy-pick{margin:0 10px;padding:6px 0;min-height:35px;border-top:1px solid #edf0f1;border-radius:0;color:var(--sea)}
+.cy-object .cy-pick.is{font-weight:bold;background:#e4f1ee}
+.cy-wall,.clay:has(.cy-contrast){padding-bottom:85px}
+.clay .cy-main{position:relative;background:#18232c;overflow:hidden;width:100%;height:clamp(234px,85cqw,362px);border-radius:12px;padding:0}
+.cy-main>:is(img,.cy-fragment){width:100%;height:100%;object-fit:contain}
+.cy-main>span{position:absolute;bottom:12px;right:12px;padding:5px 11px;font-size:12px;background:#112638aa;color:white;border-radius:20px}
+.cy-location{position:relative;display:inline-block;max-width:100%;overflow:hidden;vertical-align:top}
+.cy-location img{display:block;width:auto;max-width:100%;height:auto}
+.cy-location i{position:absolute;border:2px solid #f05242;box-shadow:0 0 0 1px #fff7}
+.cy-main .cy-location img{max-height:clamp(234px,85cqw,362px)}
+.cy-summary{border-radius:12px;padding:13px 14px;margin:11px 0 14px;background:white}
+.cy-summary>div:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cy-summary .tag{margin:2px 1px}
+.cy-summary .cy-locator{padding:10px 0 0;border-radius:0;border-top:1px solid var(--line);margin:10px 0 0}
+.cy-locator .cy-location{flex:none;width:83px}
+.cy-locator .cy-location img{width:100%}
+.cy-strip{display:flex;gap:8px;overflow:auto;scrollbar-width:none}
+.cy-strip button{width:68px;flex:none;min-height:0;aspect-ratio:1;padding:2px;border:2px solid transparent}
+.cy-strip button.is{border-color:var(--sea)}
+.cy-strip :is(img,.cy-fragment){width:100%;height:60px;object-fit:cover;border-radius:5px}
+.cy-fine{font-size:12px!important;color:var(--gr)}
+.rr.cy-rel{min-height:0;padding:0;margin-top:14px}
+.cy-zoom{padding:0;background:#14232e;height:100%;min-height:0;display:flex;flex-direction:column}
+.cy-pan{overflow:auto;flex:1;min-height:0;display:flex}
+.cy-pan>div{flex:none;margin:auto}
+.cy-pan .cy-location,.cy-pan img{display:block;width:100%}
+.clay .cy-versus{flex-direction:column;padding:0 0 8px;overflow:hidden}
+.cy-versus img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#eaeff2}
+.cy-contrast{padding:12px 0;border-bottom:1px solid var(--line)}
+.cy-contrast small{color:var(--sea)}
+.cy-contrast p{margin:4px 0}
+@container(max-width:320px){.cy-tile>div{padding:8px}.cy-tile strong{font-size:13px}.cy-forms .cy-type strong{font-size:12px}}
+.cy-object .collection-card .media img{object-fit:contain;background:#edf1f3}
+.cy-filter-panel{padding:0}
+.cy-facets{display:flex;gap:12px;height:min(54dvh,470px)}
+.cy-facets aside{width:26%;flex:none;background:#f4f7fa;border-radius:9px;overflow:auto}
+.cy-facets aside button{font-size:13px;border-radius:0;min-height:48px;width:100%;padding:5px 1px;background:none;border-left:3px solid transparent}
+.cy-facets aside button.is{border-color:#216564;font-weight:bold;color:var(--sea);background:#e5f1ef}
+.cy-set{flex:1;overflow:auto;scrollbar-width:thin;padding:4px 2px 24px}
+.cy-set .rr-opt h3{margin:0 0 8px}
+.cy-set .rr-opt button{padding:6px 9px;font-size:12px;min-height:33px}
+.cy-set .rr-opt .is{background:#e4f1ee;color:var(--sea)}
+.rr.cy-zoom .rr-dock{margin:0;background:#fff}
+.cy-pan .cy-location{overflow:visible}
+.cy-forms .cy-two:has(.cy-parent) .cy-type>:is(img,.cy-fragment){aspect-ratio:1.26}
+@media(max-width:350px){.cy-entry{padding:9px}.cy-entry strong{letter-spacing:0}.cy-entry.form>:is(img,.cy-fragment){width:43%}.cy-directory{gap:8px}.cy-directory aside button{font-size:13px}.cy-set .rr-opt button{margin-right:4px}.cy-facets{gap:7px}.cy-facets aside{width:28%}}
+
+.cy-pan svg.cy-fragment{display:block;width:100%;height:auto}.cy-tile>.cy-fragment{height:auto}.cy-main>.cy-fragment{display:block;width:100%;height:100%}

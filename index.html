@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-edition="quota" data-clay="">
+<head>
+<base href="/yuanzang-prototype/yuancang-quota-marks/">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>元藏 · 胎底特征库与陶瓷器型谱</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="activity.css?v=20261220">
+  <link rel="stylesheet" href="invite.css?v=20261205">
+  <link rel="stylesheet" href="new-features.css?v=20261201-org2">
+  <link rel="stylesheet" href="discovery.css?v=20261201-org2">
+  <link rel="stylesheet" href="discovery-organization.css?v=20261216">
+<link rel="stylesheet" href="research/main.css?v=access1">
+<style>
+.home-renewed .searchbar:has(.search-image){container-type:inline-size}
+@container(max-width:305px){
+.home-renewed .searchbar:has(.search-image)>img:first-child{display:none}
+.home-renewed .searchbar:has(.search-image) input{padding-inline:2px;font-size:12px}
+}
+</style><link rel="stylesheet" href="/yuanzang-ceramics/style.css?v=1"></head>
+<body>
+  <aside class="review-nav">
+    <div class="brand">元藏<span>全球博物馆通鉴</span></div>
+    <div class="edition">产品交互评审 · 2026.11.11 · 纯额度版</div>
+    <h1>元藏 · 纯额度版</h1>
+    <p>会员每日可下载 10 张，每月最多 100 张。</p>
+    <nav id="review-links" aria-label="页面目录"></nav>
+  </aside>
+  <main class="preview-stage">
+    <div class="stage-toolbar"><span>页面预览</span><div class="widths" aria-label="预览宽度"><button data-width="320">320</button><button data-width="375">375</button><button data-width="414" class="selected">414</button></div><button class="mobile-settings" data-action="settings">切换状态</button></div>
+    <div class="phone" id="phone">
+      <div class="statusbar"><span>9:41</span><span class="status-signal">▮▮▮ &nbsp; Wi-Fi &nbsp; ▰</span></div>
+      <header id="app-header"></header>
+      <div id="screen" class="screen" tabindex="-1"></div>
+      <nav id="tabbar" aria-label="小程序导航"></nav>
+      <div id="overlay-root"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+  <aside class="review-panel">
+    <div class="eyebrow">体验控制台</div><h2>切换用户与状态</h2>
+    <label for="review-scene">本期页面与浮层目录</label><select id="review-scene"></select>
+
+
+    <label for="scenario">用户与额度</label><select id="scenario">
+      <option value="guest">未登录</option>
+      <option value="paid">普通注册用户</option>
+      <option value="member-month">会员 · 本月免费已用完</option><option value="member-low">会员 · 日/月仅剩 1 张</option><option value="member">会员 · 免费下载可用</option><option value="member-paid">会员 · 今日额度已用完</option>
+    </select>
+    <label for="search-state">检索状态</label><select id="search-state"><option value="free">可免费检索</option><option value="points">免费额度已用完</option><option value="error">接口获取失败</option><option value="empty">检索成功 · 暂无结果（免费）</option></select>
+    <label for="download-state">下载状态</label><select id="download-state"><option value="success">正常完成</option><option value="partial">所选图片失败 · 本次不扣额度</option><option value="unsupported">原文件无法保存 · 本次失败</option><option value="error">下载信息获取失败</option><option value="empty">暂无图片</option><option value="blocked">来源未开放下载</option><option value="settling">全部成功 · 结算回执延迟</option></select>
+    <div id="account-summary" class="account-summary"></div>
+    <button class="review-button" data-action="reset">重置体验状态</button>
+    <div class="inspector" id="inspector"></div>
+  </aside>
+
+<div id="clay-start"><div><b>元藏</b><p>胎底特征库　·　陶瓷器型谱</p><progress></progress><small>正在载入馆藏图像索引</small></div></div>
+<style>#clay-start{position:fixed;inset:0;background:#f4f7fa;z-index:999;display:grid;place-items:center;text-align:center;color:#1c4351}#clay-start b{font:600 36px SimSun,serif;letter-spacing:6px}#clay-start small{display:block;margin-top:10px;color:#57747d}#clay-start progress{height:5px;accent-color:#216462}</style>
+<script>
+(async()=>{
+const start=document.querySelector('#clay-start'),asset='/yuanzang-ceramics/'
+const load=src=>new Promise((ok,no)=>{const script=document.createElement('script');script.src=src;script.onload=ok;script.onerror=no;document.head.append(script)})
+try{
+const query=new URLSearchParams(location.search)
+if(['foot','form'].includes(query.get('view'))&&!query.has('scene'))document.documentElement.dataset.clay=query.get('view')
+const dataset=async()=>{
+const response=await fetch(asset+'catalog.bin')
+if(!response.ok)throw Error('数据载入失败')
+const bytes=await response.arrayBuffer()
+let raw=new Uint8Array(bytes)
+if(raw[0]===31&&raw[1]===139){
+ if(typeof DecompressionStream==='undefined')throw Error('请使用新版浏览器打开')
+ raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+}
+window.CeramicData=JSON.parse(new TextDecoder().decode(raw))
+}
+await Promise.all([dataset(),load('research/Atlas.js'),load('research/kinds.js')])
+await load(asset+'preview.js?v=1')
+if(!document.querySelector('#screen').childElementCount)throw Error('页面载入失败')
+start.remove()
+}catch(err){console.error(err);start.querySelector('progress').remove();start.querySelector('small').textContent=err.message==='请使用新版浏览器打开'?err.message:'加载失败，请检查网络后重试';const retry=document.createElement('button');retry.className='primary gap';retry.textContent='重新加载';retry.onclick=()=>location.reload();start.firstChild.append(retry)}
+})()
+</script>
+</body></html>
